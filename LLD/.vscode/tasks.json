@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Java with redirected I/O (Windows)",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "\"javac \"\"${file}\"\" && pushd \"\"${fileDirname}\"\" && Get-Content \"\"${workspaceFolder}\\input.txt\"\" | java ${fileBasenameNoExtension} | Out-File -Encoding utf8 \"\"${workspaceFolder}\\output.txt\"\" && popd\""
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": true
+      }
+    }
+  ]
+}
